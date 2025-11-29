@@ -1,0 +1,98 @@
+using System;
+using System.Collections.Generic;
+
+namespace Module9
+{
+    internal class Program
+    {
+        static void PrintAll(Dictionary<string, string> employees)
+        {
+            foreach (var item in employees)
+            {
+                Console.WriteLine($"{item.Key} -> {item.Value}");
+            }
+        }
+
+        static void Main(string[] args)
+        {
+            Dictionary<string, string> employees = new Dictionary<string, string>();
+
+            while (true)
+            {
+                Console.WriteLine("\n1 - Add employee");
+                Console.WriteLine("2 - Remove employee");
+                Console.WriteLine("3 - Change login and password");
+                Console.WriteLine("4 - Get password by login");
+                Console.WriteLine("5 - Show all");
+                Console.WriteLine("0 - Exit");
+                Console.Write("Choose: ");
+                string choice = Console.ReadLine();
+
+                if (choice == "0") break;
+
+                if (choice == "1")
+                {
+                    Console.Write("Enter login: ");
+                    string login = Console.ReadLine();
+
+                    Console.Write("Enter password: ");
+                    string password = Console.ReadLine();
+
+                    if (!employees.ContainsKey(login))
+                        employees.Add(login, password);
+                    else
+                        Console.WriteLine("This login already exists.");
+                }
+
+                if (choice == "2")
+                {
+                    Console.Write("Enter login to remove: ");
+                    string login = Console.ReadLine();
+
+                    if (employees.ContainsKey(login))
+                        employees.Remove(login);
+                    else
+                        Console.WriteLine("Login not found.");
+                }
+
+                if (choice == "3")
+                {
+                    Console.Write("Enter old login: ");
+                    string oldLogin = Console.ReadLine();
+
+                    if (employees.ContainsKey(oldLogin))
+                    {
+                        Console.Write("Enter new login: ");
+                        string newLogin = Console.ReadLine();
+
+                        Console.Write("Enter new password: ");
+                        string newPassword = Console.ReadLine();
+
+                        employees.Remove(oldLogin);
+                        employees.Add(newLogin, newPassword);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Login not found.");
+                    }
+                }
+
+                if (choice == "4")
+                {
+                    Console.Write("Enter login: ");
+                    string login = Console.ReadLine();
+
+                    if (employees.TryGetValue(login, out string pass))
+                        Console.WriteLine("Password: " + pass);
+                    else
+                        Console.WriteLine("Login not found.");
+                }
+
+                if (choice == "5")
+                {
+                    PrintAll(employees);
+                }
+            }
+        }
+    }
+}
